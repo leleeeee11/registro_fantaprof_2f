@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Registro">
+<title>FantaProf – Registro</title>
+<style>
+:root{--bg:#f1f1ee;--card:#fff;--line:#d9d9d4;--txt:#1b1b1b;--mut:#6a6a64;--yel:#ffe500;--ink:#111;--red:#b3261e;--redbg:#fbe4e2;--redln:#e8b4b0;--ok:#1f7a3d;--okbg:#dff1e4;--warnbg:#fff2b8;--warn:#6b4f00;--acc:#1b1b1b;--accon:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#2b2b2b;--line:#3a3a3a;--txt:#f2f2f2;--mut:#9a9a9a;--red:#ff6b6b;--redbg:#4a2323;--redln:#7a3434;--ok:#7fd69a;--okbg:#1d3a28;--warnbg:#4a3f10;--warn:#ffe27a;--acc:#ffe500;--accon:#111;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,#auth{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+[hidden]{display:none!important}
+h1{font-size:20px;margin:0 0 2px}
+h2{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.sub{color:var(--mut);font-size:13px;margin:0}
+button,input,textarea,select{font:inherit;color:var(--txt)}
+button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,textarea,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.pri{background:var(--yel);color:var(--ink);border-color:var(--yel);font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip small{display:block;font-size:11px;font-weight:400;opacity:.75}
+.chip.on{background:var(--acc);color:var(--accon);border-color:var(--acc);font-weight:600}
+.chip.del{border-color:var(--redln);color:var(--red)}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{min-height:34px;padding:4px 14px;font-size:13px;border-radius:99px}
+#rules{display:flex;flex-direction:column;gap:6px}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;min-height:48px;padding:10px 12px}
+.pill{flex:none;font-weight:700;font-size:13px;padding:3px 11px;border-radius:99px;background:var(--yel);color:var(--ink)}
+.pill.m{background:var(--redbg);color:var(--red);border:1px solid var(--redln)}
+#warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px;margin:8px 0}
+#warn div{display:flex;gap:8px;margin-top:10px}
+#msg{min-height:1.4em;font-size:13px;margin:10px 0 0;color:var(--ok)}
+#msg.err,#aerr{color:var(--red)}
+.grp{font-size:13px;font-weight:600;margin:14px 0 6px;display:flex;justify-content:space-between}
+.grp b{color:var(--warn)}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.t{min-width:46px;font-weight:600;font-size:14px;line-height:1.2}.t small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.mid{flex:1;min-width:0;font-size:14px}.mid small{display:block;color:var(--mut);font-size:12px}
+.ck{width:44px;height:44px;border-radius:50%;padding:0;font-size:18px;flex:none}
+.ck.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.x{width:36px;min-height:36px;height:36px;padding:0;border-radius:50%;color:var(--mut);flex:none}
+.x.sure{color:var(--red);border-color:var(--redln);width:auto;padding:0 10px;font-size:12px;border-radius:99px}
+.empty{color:var(--mut);font-size:13px;padding:8px 2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.panel label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#auth form{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+</style>
+</head>
+<body>
+
+<section id="auth" hidden>
+  <h1>Registro FantaProf</h1>
+  <p class="sub">Accedi per continuare.</p>
+  <form id="af">
+    <input id="em" type="email" placeholder="Email" autocomplete="username" required>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="pri" type="submit" id="ab">Entra</button>
+    <p id="aerr" class="sub" role="alert"></p>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <div class="top">
+    <div><h1>Registro FantaProf</h1><p class="sub">Scegli il professore, tocca cosa ha fatto: l’orario si segna da solo.</p></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button id="rr">Aggiorna regole</button><button id="mg">Gestisci</button><button id="out">Esci</button></div>
+  </div>
+
+  <div id="manage" hidden>
+    <div class="panel">
+      <b>Professori</b>
+      <label for="np">Uno per riga: “Prof. Cognome - Materia” (Prof.ssa per le donne)</label>
+      <textarea id="np" placeholder="Prof. Rossi - Matematica&#10;Prof.ssa Bianchi - Storia"></textarea>
+      <button class="pri" id="npb" style="margin-top:8px">Aggiungi professori</button>
+      <div class="chips" id="plist" style="margin-top:10px"></div>
+    </div>
+    <p class="sub" style="margin-top:10px">Le regole non si modificano qui: cambiale nel foglio Google (fogli Bonus e Malus) e poi premi “Aggiorna regole”.</p>
+  </div>
+
+  <h2>1 · Chi è?</h2>
+  <div class="chips" id="profs"></div>
+
+  <h2>2 · Cosa ha fatto?</h2>
+  <p class="sub" id="rinfo" style="margin:-4px 0 8px"></p>
+  <input id="q" type="search" placeholder="Cerca una regola" aria-label="Cerca una regola" autocomplete="off">
+  <div class="seg" id="seg"></div>
+  <div id="warn" role="alert" hidden><span id="wt"></span><div><button id="wgo">Registra comunque</button><button id="wno">Annulla</button></div></div>
+  <div id="rules"></div>
+  <p id="msg" role="status"></p>
+
+  <h2>3 · Registro</h2>
+  <div id="log"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const CONFIG={
+  url:"https://sklahrgmldnghumwomzq.supabase.co",
+  key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNrbGFocmdtbGRuZ2h1bXdvbXpxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxOTgwMzcsImV4cCI6MjExMjc3NDAzN30.kV1fiaBKa_wnFl2-tqAidODHyr759BzLlAVVNSzT9I8",
+  bonusCsv:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQiXm9nP8zur1y1znE9LLI4-AOT4BzBgM45ZtSETmj_hwsGkPYdcX-7i9z-HMMxFYdKSqFEIxFwqmCO/pub?gid=704375119&single=true&output=csv",
+  malusCsv:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQiXm9nP8zur1y1znE9LLI4-AOT4BzBgM45ZtSETmj_hwsGkPYdcX-7i9z-HMMxFYdKSqFEIxFwqmCO/pub?gid=570856866&single=true&output=csv"
+};
+
+const $=id=>document.getElementById(id);
+const pts=n=>(n<0?"−":"+")+Math.abs(n);
+const hm=ts=>new Date(ts).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function dayLbl(ts){const d=new Date(ts),n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()),df=Math.round((a-b)/864e5);return df===0?"":df===1?"ieri":d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"})}
+function parseCsv(t){
+  const rows=[];let r=[],f="",q=false;t=t.replace(/^\uFEFF/,"");
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===","){r.push(f);f=""}
+    else if(c==="\n"){r.push(f);rows.push(r);r=[];f=""}
+    else if(c!=="\r")f+=c}
+  if(f!==""||r.length){r.push(f);rows.push(r)}
+  return rows;
+}
+function freqMin(txt){const m=/(\d+)\s*(minut|ora|ore|giorn)/i.exec(txt||"");if(!m)return 0;return +m[1]*(/^minut/i.test(m[2])?1:/^or/i.test(m[2])?60:1440)}
+function toRule(row,sign){
+  const title=(row[0]||"").trim(),n=Math.round(parseFloat((row[1]||"").replace(",",".").replace("−","-"))),ft=(row[2]||"").trim(),min=freqMin(ft);
+  if(!title||!n||!min)return null;
+  return{title,points:sign*Math.abs(n),freqText:ft,min};
+}
+function parseProfs(text){
+  const out=[],bad=[];
+  text.split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const m=/^(prof\.ssa|prof\.)?\s*([^-–—]+?)\s*(?:[-–—]\s*(.+))?$/i.exec(l);
+    if(!m||!m[2]){bad.push(l);return}
+    out.push({prefix:m[1]&&/ssa/i.test(m[1])?"Prof.ssa":"Prof.",name:m[2].trim(),subject:m[3]?m[3].trim():null});
+  });
+  return{out,bad};
+}
+
+let sb=null,started=false,channel=null,profs=[],rules=[],entries=[],rulesAt=null,ruleTimer=null,sel=null,flt="Tutti",pending=null,editRule=null,delP=null,delE=null,mt=0;
+function say(t,err){const m=$("msg");m.textContent=t;m.className=err?"err":"";clearTimeout(mt);if(t)mt=setTimeout(()=>{m.textContent=""},6000)}
+
+function showAuth(msg){started=false;$("app").hidden=true;$("auth").hidden=false;$("aerr").textContent=msg||""}
+async function start(){
+  if(started)return;started=true;$("auth").hidden=true;$("app").hidden=false;
+  loadRules();ruleTimer=setInterval(()=>{if(!document.hidden)loadRules()},300000);
+  await loadAll();
+  channel=sb.channel("rt");
+  ["professors","entries"].forEach(t=>channel.on("postgres_changes",{event:"*",schema:"public",table:t},()=>load(t)));
+  channel.subscribe();
+}
+function stop(){clearInterval(ruleTimer);if(channel){sb.removeChannel(channel);channel=null}profs=[];rules=[];entries=[];sel=null;showAuth()}
+async function load(t){
+  const q={professors:()=>sb.from("professors").select("*").order("name"),entries:()=>sb.from("entries").select("*").order("ts",{ascending:false}).limit(400)}[t];
+  const {data,error}=await q();
+  if(error){say("Errore di collegamento: "+error.message,1);return}
+  if(t==="professors"){profs=data;drawProfs();drawManage()}
+  if(t==="entries"){entries=data;drawLog()}
+}
+const loadAll=()=>Promise.all(["professors","entries"].map(load));
+const label=p=>p.prefix+" "+p.name;
+async function loadRules(){
+  try{
+    const get=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);return parseCsv(await r.text()).slice(1)};
+    const [b,m]=await Promise.all([get(CONFIG.bonusCsv),get(CONFIG.malusCsv)]);
+    const all=[...b.map(r=>[r,1]),...m.map(r=>[r,-1])],rs=all.map(([r,s])=>toRule(r,s)).filter(Boolean).sort((x,y)=>y.points-x.points);
+    if(!rs.length)throw new Error("vuoto");
+    rules=rs;rulesAt=new Date();
+    try{localStorage.setItem("fp_rules",JSON.stringify(rules))}catch(e){}
+    const skipped=all.filter(([r])=>(r[0]||"").trim()).length-rs.length;
+    $("rinfo").textContent=rs.length+" regole · aggiornate alle "+hm(rulesAt)+(skipped>0?" · "+skipped+" righe del foglio ignorate (controlla punti e frequenza)":"");
+  }catch(e){
+    if(!rules.length){try{rules=JSON.parse(localStorage.getItem("fp_rules")||"[]")}catch(_){}}
+    $("rinfo").textContent=rules.length?"Google Fogli non raggiungibile: uso l’ultima copia salvata.":"Non riesco a leggere le regole da Google Fogli.";
+  }
+  drawRules();
+}
+async function run(p,okMsg){const {error}=await p;if(error)say("Non salvato: "+error.message,1);else if(okMsg)say(okMsg)}
+
+function drawProfs(){
+  if(sel)sel=profs.find(p=>p.id===sel.id)||null;
+  const box=$("profs");box.textContent="";
+  profs.forEach(p=>{const b=mk("button","chip"+(sel&&sel.id===p.id?" on":""),label(p));if(p.subject)b.appendChild(mk("small","",p.subject));b.onclick=()=>{sel=p;hideWarn();drawProfs()};box.appendChild(b)});
+  if(!profs.length)box.appendChild(mk("p","empty","Nessun professore: aggiungili da “Gestisci”."));
+}
+function drawSeg(){const s=$("seg");s.textContent="";["Tutti","Bonus","Malus"].forEach(f=>{const b=mk("button",flt===f?"chip on":"chip",f);b.onclick=()=>{flt=f;drawSeg();drawRules()};s.appendChild(b)})}
+function drawRules(){
+  const q=$("q").value.trim().toLowerCase(),box=$("rules");box.textContent="";
+  const L=rules.filter(r=>(flt==="Tutti"||(flt==="Bonus")===(r.points>0))&&r.title.toLowerCase().includes(q));
+  if(!L.length)box.appendChild(mk("p","empty",rules.length?"Nessuna regola trovata.":"Nessuna regola caricata."));
+  L.forEach(r=>{const b=mk("button","rule");b.appendChild(mk("span","",r.title));b.appendChild(mk("span","pill"+(r.points<0?" m":""),pts(r.points)));b.onclick=()=>tryLog(r);box.appendChild(b)});
+}
+function hideWarn(){pending=null;$("warn").hidden=true}
+async function tryLog(r,force){
+  if(!sel){say("Scegli prima un professore.",1);window.scrollTo({top:0,behavior:"smooth"});return}
+  const now=Date.now(),last=entries.find(e=>e.prof_id===sel.id&&e.rule_title===r.title&&now-new Date(e.ts).getTime()<r.min*60000);
+  if(last&&!force){pending=r;$("wt").textContent="Già registrato alle "+hm(last.ts)+" per "+label(sel)+": il massimo è 1 evento ogni "+r.freqText+".";$("warn").hidden=false;return}
+  hideWarn();
+  const {error}=await sb.from("entries").insert({prof_id:sel.id,prof_name:label(sel),rule_title:r.title,points:r.points});
+  if(error){say("Non salvato: "+error.message,1);return}
+  say("Registrato alle "+hm(now)+": "+label(sel)+", "+r.title+" ("+pts(r.points)+").");load("entries");
+}
+function row(e){
+  const d=mk("div","row"),t=mk("div","t",hm(e.ts)),dl=dayLbl(e.ts);if(dl)t.appendChild(mk("small","",dl));
+  const m=mk("div","mid",e.rule_title);m.appendChild(mk("small","",e.prof_name+" · "+pts(e.points)));
+  const c=mk("button","ck"+(e.done?" on":""),"✓");c.setAttribute("aria-label",e.done?"Segnato sull’app: tocca per annullare":"Segna come già riportato sull’app");
+  c.onclick=async()=>{await run(sb.from("entries").update({done:!e.done}).eq("id",e.id));load("entries")};
+  const x=mk("button","x"+(delE===e.id?" sure":""),delE===e.id?"Elimina?":"×");x.setAttribute("aria-label","Elimina registrazione");
+  x.onclick=async()=>{if(delE===e.id){delE=null;await run(sb.from("entries").delete().eq("id",e.id));load("entries")}else{delE=e.id;drawLog();setTimeout(()=>{if(delE===e.id){delE=null;drawLog()}},3000)}};
+  d.append(t,m,c,x);return d;
+}
+function drawLog(){
+  const box=$("log");box.textContent="";
+  const todo=entries.filter(e=>!e.done),done=entries.filter(e=>e.done).slice(0,15);
+  const g=mk("div","grp","Da segnare sull’app");g.appendChild(mk("b","",todo.length?String(todo.length):"Tutto segnato"));box.appendChild(g);
+  if(!todo.length)box.appendChild(mk("p","empty","Niente in sospeso."));
+  todo.forEach(e=>box.appendChild(row(e)));
+  if(done.length){box.appendChild(mk("div","grp","Già segnati (ultimi 15)"));done.forEach(e=>box.appendChild(row(e)))}
+}
+function drawManage(){
+  const pl=$("plist");pl.textContent="";
+  profs.forEach(p=>{const t=delP===p.id?"Elimina ‘"+p.name+"’?":"× "+p.name;const b=mk("button","chip"+(delP===p.id?" del":""),t);
+    b.onclick=async()=>{if(delP===p.id){delP=null;await run(sb.from("professors").delete().eq("id",p.id));load("professors")}else{delP=p.id;drawManage()}};pl.appendChild(b)});
+}
+
+$("af").onsubmit=async ev=>{
+  ev.preventDefault();$("ab").disabled=true;$("aerr").textContent="";
+  const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  $("ab").disabled=false;
+  if(error)$("aerr").textContent="Email o password non corrette.";else $("pw").value="";
+};
+$("out").onclick=()=>sb.auth.signOut();
+$("mg").onclick=()=>{$("manage").hidden=!$("manage").hidden;drawManage()};
+$("q").oninput=drawRules;
+$("wgo").onclick=()=>{if(pending)tryLog(pending,true)};
+$("wno").onclick=hideWarn;
+$("npb").onclick=async()=>{
+  const {out,bad}=parseProfs($("np").value);
+  if(bad.length){say("Righe non valide: "+bad.length+".",1);return}
+  const nuovi=out.filter(n=>!profs.some(p=>p.name.toLowerCase()===n.name.toLowerCase()));
+  if(!nuovi.length){say("Nessun nuovo professore da aggiungere.",1);return}
+  await run(sb.from("professors").insert(nuovi),"Aggiunti "+nuovi.length+" professori.");$("np").value="";load("professors");
+};
+$("rr").onclick=async()=>{$("rr").disabled=true;await loadRules();$("rr").disabled=false};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&started&&rulesAt&&Date.now()-rulesAt>120000)loadRules()});
+
+drawSeg();
+if(!window.supabase||CONFIG.url.startsWith("INCOLLA")){showAuth("Configurazione mancante: segui la GUIDA.md per incollare URL e chiave in index.html.");$("ab").disabled=true}
+else{
+  sb=supabase.createClient(CONFIG.url,CONFIG.key);
+  sb.auth.onAuthStateChange((ev,s)=>{if(s)start();else if(started)stop();else showAuth()});
+  sb.auth.getSession().then(({data})=>{if(data.session)start();else showAuth()});
+}
+</script>
+</body>
+</html>
