@@ -155,7 +155,10 @@ function stop(){clearInterval(ruleTimer);if(channel){sb.removeChannel(channel);c
 async function load(t){
   const q={professors:()=>sb.from("professors").select("*").order("name"),entries:()=>sb.from("entries").select("*").order("ts",{ascending:false}).limit(400)}[t];
   const {data,error}=await q();
-  if(error){say("Errore di collegamento: "+error.message,1);return}
+  if(error){
+    const hint=/does not exist|relation|schema cache|column/i.test(error.message)?" Esegui setup.sql nel SQL Editor di Supabase (vedi GUIDA.md).":"";
+    if(t==="professors"){const b=$("profs");b.textContent="";b.appendChild(mk("p","empty","Errore nel leggere i professori: "+error.message+"."+hint))}
+    say("Errore di collegamento: "+error.message,1);return}
   if(t==="professors"){profs=data;drawProfs();drawManage()}
   if(t==="entries"){entries=data;drawLog()}
 }
@@ -183,7 +186,7 @@ function drawProfs(){
   if(sel)sel=profs.find(p=>p.id===sel.id)||null;
   const box=$("profs");box.textContent="";
   profs.forEach(p=>{const b=mk("button","chip"+(sel&&sel.id===p.id?" on":""),label(p));if(p.subject)b.appendChild(mk("small","",p.subject));b.onclick=()=>{sel=p;hideWarn();drawProfs()};box.appendChild(b)});
-  if(!profs.length)box.appendChild(mk("p","empty","Nessun professore: aggiungili da “Gestisci”."));
+  if(!profs.length)box.appendChild(mk("p","empty","Nessun professore trovato. Controlla di aver eseguito setup.sql in Supabase, oppure aggiungili da “Gestisci”."));
 }
 function drawSeg(){const s=$("seg");s.textContent="";["Tutti","Bonus","Malus"].forEach(f=>{const b=mk("button",flt===f?"chip on":"chip",f);b.onclick=()=>{flt=f;drawSeg();drawRules()};s.appendChild(b)})}
 function drawRules(){
